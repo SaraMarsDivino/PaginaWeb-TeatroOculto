@@ -49,15 +49,24 @@ cd ~/teatro_project/frontend && npm install && npm run build
 cd ~/teatro_project && docker compose restart nginx
 ```
 
-### Flujo de deploy
+### Flujo de deploy (desde 2026-11-27)
 
-1. Hacer cambios localmente en `D:\PROYECTOS PROGRAMADOR\PaginaWeb-TeatroOculto-main\frontend\`
-2. Probar en `http://localhost:4321/`
-3. Push a GitHub: `git add . && git commit -m "..." && git push origin main`
-4. En el servidor vía SSH:
+1. Hacer cambios localmente en `frontend\`. Si agregas o cambias fotos en `public/images/`, correr **antes del commit**:
    ```bash
-   cd ~/teatro_project && git pull && cd frontend && npm install && npm run build && cd .. && docker compose restart nginx
+   cd frontend && npm run optimize-images
    ```
+   (achica a máx. 1920 px, recomprime y crea `foto.jpg.webp` al lado; nginx entrega el WebP solo).
+2. Probar en `http://localhost:4321/` (`npm run dev` o `npm run build && npm run preview`).
+3. Commit + push a GitHub (`main`).
+4. Deploy con un solo comando desde Windows (llave SSH `~/.ssh/id_ed25519_teatro`, atajo `teatro` en `~/.ssh/config`):
+   ```powershell
+   ssh teatro "sh ~/teatro_project/scripts/deploy.sh"
+   ```
+   El script hace `git pull`, `npm ci` (solo si cambiaron dependencias), `npm run build`, `nginx -t` y recarga nginx.
+   Se detiene si hay archivos editados a mano en el servidor: **no editar archivos en el Pi**, todo va por GitHub.
+
+- `nginx/teatro.conf` y `docker-compose.yml` del repo son la copia fiel de producción.
+- Imagen para redes: `npm run og-image` regenera `public/images/brand/og-image.jpg` (1200×630).
 
 ---
 
@@ -258,20 +267,19 @@ npm run dev -- --host
   - `index.astro`: `<link rel="preload" as="image" href="/images/carousel/ensayo 1.jpg" fetchpriority="high">` en `<head>` vía slot.
   - `Navbar.astro`: Hamburguesa mobile corregida — líneas dentro de wrapper `<span class="flex flex-col items-start gap-[5px] w-5">` para alineación correcta. Animación X limpiada con `translateY(±6px) rotate(±45deg)`.
 
+- **Sesión 2026-11-27 — Mantención técnica**:
+  - Imágenes optimizadas en el repo (`npm run optimize-images`): ~67 MB → ~15 MB + copias `.webp`. La foto de Nosotros pasó de 20 MB a 190 KB.
+  - Antes los WebP del servidor se llamaban `foto.webp`, pero nginx busca `foto.jpg.webp`, así que nunca se usaban; además se borraban en cada build.
+  - OG image creada + meta tags con URL absoluta, `twitter:card`, `og:site_name`, `og:locale`.
+  - Config de nginx del servidor guardada en el repo (sin la línea SSL duplicada; caché de 1 año para `/_astro/`, 7 días para fotos sin `immutable`).
+  - `scripts/deploy.sh` para deploy en un comando.
+  - Fix: el footer mostraba la fecha de estreno con un mes menos (mismo bug UTC que ya se había corregido en ObrasGrid).
+
 ### 🔲 Pendiente / por hacer
-- [ ] **CRÍTICO — Deploy pendiente**: hacer `git push` + deploy en servidor (sesión 2026-06-19 tiene 4 archivos modificados listos)
-- [ ] **CRÍTICO — Imágenes carrusel en servidor**: convertir a WebP y redimensionar después del próximo deploy (son JPEGs sin optimizar de 3–7 MB cada uno, causa principal del LCP lento en producción):
-  ```bash
-  cd ~/teatro_project/frontend/dist/images/carousel
-  for f in *.jpg *.JPG; do convert "$f" -resize "1920x1920>" "$f"; done
-  for f in *.jpg *.JPG; do cwebp -q 82 "$f" -o "${f%.*}.webp"; done
-  ```
 - [ ] Agregar más imágenes al carousel
-- [ ] OG image para redes sociales (`public/images/brand/og-image.jpg`)
 - [ ] Dominio: verificar que `teatrooculto.cl` apunta correctamente al servidor
 - [ ] Decidir si eliminar/archivar el backend Django
 - [ ] "Algo de Ricardo" — agregar cuando se resuelvan los derechos de autor
-- [ ] **Nota deploy futuro**: tras cada `npm run build`, regenerar WebP (`cwebp -q 82`) y redimensionar (`convert -resize "1920x1920>"`) las imágenes nuevas en `dist/images/obras/` Y `dist/images/carousel/`
 
 ---
 

@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "optimize-images": "node scripts/optimize-images.mjs",
+    "og-image": "node scripts/make-og-image.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^3.6.2",

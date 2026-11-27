@@ -26,5 +26,6 @@ services:
       - ./staticfiles:/app/staticfiles:ro
       - ./media:/app/media:ro
       - /home/pablo/certs:/etc/nginx/certs:ro
+      - ./frontend/dist:/app/frontend/dist:ro
 
 volumes: {}

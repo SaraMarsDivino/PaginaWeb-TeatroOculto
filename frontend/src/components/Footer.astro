@@ -33,7 +33,7 @@ const recentObras = obras.slice(0, 3);
               </a>
               {obra.data.release_date && (
                 <span class="text-xs text-white/40 mt-0.5 block">
-                  {new Date(obra.data.release_date).toLocaleDateString('es-CL', { month: 'long', year: 'numeric' })}
+                  {(() => { const [y, m, d] = obra.data.release_date.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('es-CL', { month: 'long', year: 'numeric' }); })()}
                 </span>
               )}
             </li>
