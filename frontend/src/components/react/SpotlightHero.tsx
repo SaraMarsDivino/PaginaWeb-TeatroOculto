@@ -111,17 +111,17 @@ export default function SpotlightHero() {
           custom={0}
           initial="hidden"
           animate={hasEntered ? 'visible' : 'hidden'}
-          className="flex items-center justify-center gap-3 mb-8"
+          className="flex items-center justify-center gap-2 sm:gap-3 mb-8"
         >
           <span
-            className="h-px w-12"
+            className="h-px w-5 sm:w-12 shrink-0"
             style={{ background: 'linear-gradient(90deg, transparent, #d7b36a)' }}
           />
-          <span className="text-[10px] font-black uppercase tracking-theater text-white/45">
+          <span className="whitespace-nowrap text-[9px] sm:text-[10px] font-black uppercase tracking-[0.18em] sm:tracking-theater text-white/45">
             Artes Escénicas · La Calera, Valparaíso
           </span>
           <span
-            className="h-px w-12"
+            className="h-px w-5 sm:w-12 shrink-0"
             style={{ background: 'linear-gradient(90deg, #d7b36a, transparent)' }}
           />
         </motion.div>

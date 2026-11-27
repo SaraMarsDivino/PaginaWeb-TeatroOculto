@@ -169,6 +169,72 @@ html.lenis {
   .nav-link-theater[aria-current='page'] {
     transform: translateY(-1px);
   }
+
+  /* Botones de ícono del navbar (Instagram, menú): 44×44, área táctil mínima */
+  .nav-icon-btn {
+    @apply inline-flex items-center justify-center w-11 h-11 rounded-xl text-white/85 shrink-0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.03);
+    -webkit-tap-highlight-color: transparent;
+    transition: color 200ms ease, border-color 200ms ease, background 200ms ease;
+  }
+  .nav-icon-btn:hover {
+    @apply text-white;
+    border-color: rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .nav-icon-btn:focus-visible {
+    outline: 2px solid #d7b36a;
+    outline-offset: 2px;
+  }
+
+  /* Hamburguesa: 3 líneas iguales y centradas que se convierten en X */
+  .burger {
+    @apply relative block w-[18px] h-[12px];
+  }
+  .burger > span {
+    @apply absolute left-0 w-full rounded-full bg-current;
+    height: 1.6px;
+    transition: transform 260ms ease, opacity 200ms ease, top 260ms ease;
+  }
+  .burger > span:nth-child(1) { top: 0; }
+  .burger > span:nth-child(2) { top: calc(50% - 0.8px); }
+  .burger > span:nth-child(3) { top: calc(100% - 1.6px); }
+  [aria-expanded='true'] > .burger > span:nth-child(1) {
+    top: calc(50% - 0.8px);
+    transform: rotate(45deg);
+  }
+  [aria-expanded='true'] > .burger > span:nth-child(2) { opacity: 0; }
+  [aria-expanded='true'] > .burger > span:nth-child(3) {
+    top: calc(50% - 0.8px);
+    transform: rotate(-45deg);
+  }
+
+  /* Menú móvil: ocupa la pantalla bajo el navbar y entra con un fade */
+  .mobile-menu {
+    height: calc(100dvh - 5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: rgba(6, 8, 16, 0.98);
+    backdrop-filter: blur(24px);
+    animation: menu-in 220ms ease-out;
+  }
+  @keyframes menu-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
+  }
+  html.menu-open,
+  html.menu-open body {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burger > span,
+  .mobile-menu {
+    transition: none;
+    animation: none;
+  }
 }
 
 /* ─── Utilities ───────────────────────────────────────────────────── */

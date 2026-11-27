@@ -28,7 +28,7 @@ const recentObras = obras.slice(0, 3);
         <ul class="space-y-3" role="list">
           {recentObras.map((obra) => (
             <li class="pb-3 border-b border-white/06">
-              <a href="/obras" class="text-sm text-white/85 hover:text-white transition-colors block">
+              <a href="/obras" class="text-sm text-white/85 hover:text-white transition-colors block py-1">
                 {obra.data.title}
               </a>
               {obra.data.release_date && (
@@ -47,49 +47,49 @@ const recentObras = obras.slice(0, 3);
       <!-- Contacto -->
       <div>
         <p class="text-xs font-black uppercase tracking-theater text-white mb-5">Contacto</p>
-        <div class="flex flex-col gap-3 text-sm">
+        <div class="flex flex-col items-start text-sm">
           <a
             href="mailto:gestion@teatrooculto.cl"
-            class="text-white/80 hover:text-white transition-colors"
+            class="inline-flex items-center min-h-[40px] text-white/80 hover:text-white transition-colors"
           >
             gestion@teatrooculto.cl
           </a>
-          <a href="/contacto" class="text-white/80 hover:text-white transition-colors">
+          <a href="/contacto" class="inline-flex items-center min-h-[40px] text-white/80 hover:text-white transition-colors">
             Formulario de contacto
           </a>
           <a
             href="https://www.facebook.com/people/Teatro-Oculto/61588505524109/"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-white/80 hover:text-white transition-colors"
+            class="inline-flex items-center min-h-[40px] text-white/80 hover:text-white transition-colors"
           >
             Facebook
           </a>
         </div>
 
-        <!-- Social icons -->
-        <div class="flex gap-4 mt-6">
+        <!-- Social icons (mismo estilo que los botones del navbar) -->
+        <div class="flex gap-2 mt-5">
           <a
             href="https://www.instagram.com/teatro.oculto_/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Instagram"
-            class="text-white/70 hover:text-white transition-colors"
+            aria-label="Instagram de Teatro Oculto"
+            class="nav-icon-btn"
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z" stroke="currentColor" stroke-width="1.4"/>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.25" cy="6.75" r="0.9" fill="currentColor" stroke="none" />
             </svg>
           </a>
           <a
             href="https://www.facebook.com/people/Teatro-Oculto/61588505524109/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Facebook"
-            class="text-white/70 hover:text-white transition-colors"
+            aria-label="Facebook de Teatro Oculto"
+            class="nav-icon-btn"
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v4h4v-4h3l1-4h-4V9c0-.7.3-1 1-1z" fill="currentColor"/>
             </svg>
           </a>

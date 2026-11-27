@@ -117,8 +117,8 @@ export default function HeroCarousel({ items, autoPlayMs = 5500 }: Props) {
         </motion.div>
       </AnimatePresence>
 
-      {/* Cinema tag */}
-      <div className="absolute bottom-5 left-5 z-10 flex items-center gap-3" aria-label="Teatro Oculto">
+      {/* Cinema tag (oculto en celular: no cabe junto a los puntos) */}
+      <div className="absolute bottom-5 left-5 z-10 hidden sm:flex items-center gap-3" aria-label="Teatro Oculto">
         <div
           className="h-[2px] w-12 animate-bar-sheen"
           style={{
@@ -142,7 +142,7 @@ export default function HeroCarousel({ items, autoPlayMs = 5500 }: Props) {
       <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between px-3 z-10 pointer-events-none">
         <button
           onClick={() => go(-1)}
-          className="pointer-events-auto w-9 h-9 flex items-center justify-center rounded-full border border-white/20 bg-black/30 text-white/70 hover:text-white hover:border-white/40 hover:bg-black/50 backdrop-blur-sm transition-all"
+          className="pointer-events-auto w-10 h-10 flex items-center justify-center rounded-full border border-white/20 bg-black/30 text-white/70 hover:text-white hover:border-white/40 hover:bg-black/50 backdrop-blur-sm transition-all"
           aria-label="Imagen anterior"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -151,7 +151,7 @@ export default function HeroCarousel({ items, autoPlayMs = 5500 }: Props) {
         </button>
         <button
           onClick={() => go(1)}
-          className="pointer-events-auto w-9 h-9 flex items-center justify-center rounded-full border border-white/20 bg-black/30 text-white/70 hover:text-white hover:border-white/40 hover:bg-black/50 backdrop-blur-sm transition-all"
+          className="pointer-events-auto w-10 h-10 flex items-center justify-center rounded-full border border-white/20 bg-black/30 text-white/70 hover:text-white hover:border-white/40 hover:bg-black/50 backdrop-blur-sm transition-all"
           aria-label="Imagen siguiente"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -161,7 +161,7 @@ export default function HeroCarousel({ items, autoPlayMs = 5500 }: Props) {
       </div>
 
       {/* Dot indicators */}
-      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex gap-1.5" role="tablist" aria-label="Slides">
+      <div className="absolute bottom-[13px] left-1/2 -translate-x-1/2 z-10 flex gap-0.5" role="tablist" aria-label="Slides">
         {items.map((_, i) => (
           <button
             key={i}
@@ -169,13 +169,18 @@ export default function HeroCarousel({ items, autoPlayMs = 5500 }: Props) {
             aria-selected={i === index}
             aria-label={`Ir al slide ${i + 1}`}
             onClick={() => setSlide([i, i > index ? 1 : -1])}
-            className="transition-all duration-300 rounded-full"
-            style={{
-              width: i === index ? '20px' : '6px',
-              height: '6px',
-              background: i === index ? '#e04242' : 'rgba(255,255,255,0.3)',
-            }}
-          />
+            // El punto se ve chico, pero el área táctil es de 24px de alto
+            className="flex items-center justify-center h-6 px-1"
+          >
+            <span
+              className="block transition-all duration-300 rounded-full"
+              style={{
+                width: i === index ? '20px' : '6px',
+                height: '6px',
+                background: i === index ? '#e04242' : 'rgba(255,255,255,0.3)',
+              }}
+            />
+          </button>
         ))}
       </div>
     </div>
