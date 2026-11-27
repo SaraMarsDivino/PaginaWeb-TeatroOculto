@@ -6,7 +6,7 @@
 #
 # Pasos: git pull → npm ci (solo si cambiaron las dependencias) → build de
 # Astro → valida y reinicia nginx. Si algo falla, se detiene y la web sigue
-# mostrando la versión anterior hasta el último paso.
+# mostrando la versión anterior.
 
 set -eu
 
@@ -38,8 +38,14 @@ if [ ! -d node_modules ] || ! git diff --quiet "$OLD" "$NEW" -- package.json pac
   npm ci --no-audit --no-fund
 fi
 
+# Se construye en dist-new: si el build falla, dist (lo que se ve en vivo)
+# queda intacto. Al final se intercambian las carpetas.
 log "Construyendo el sitio..."
-npm run build
+rm -rf dist-new
+ASTRO_OUT_DIR=./dist-new npm run build
+rm -rf dist-old
+[ -d dist ] && mv dist dist-old
+mv dist-new dist
 
 cd "$PROJECT_DIR"
 if command -v docker-compose >/dev/null 2>&1; then DC="docker-compose"; else DC="docker compose"; fi

@@ -12,6 +12,8 @@ export default defineConfig({
     tailwind({ applyBaseStyles: false }),
   ],
   output: 'static',
+  // scripts/deploy.sh construye en otra carpeta para no tumbar la web durante el build
+  outDir: process.env.ASTRO_OUT_DIR || './dist',
   site: 'https://teatrooculto.cl',
   vite: {
     resolve: {

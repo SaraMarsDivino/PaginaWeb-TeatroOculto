@@ -41,3 +41,5 @@ frontend/.env
 .claude/
 skills-lock.json
 memory/
+frontend/dist-new/
+frontend/dist-old/
