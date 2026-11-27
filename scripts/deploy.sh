@@ -5,7 +5,7 @@
 #   ssh teatro "sh ~/teatro_project/scripts/deploy.sh"
 #
 # Pasos: git pull → npm ci (solo si cambiaron las dependencias) → build de
-# Astro → revisa y recarga nginx. Si algo falla, se detiene y la web sigue
+# Astro → valida y reinicia nginx. Si algo falla, se detiene y la web sigue
 # mostrando la versión anterior hasta el último paso.
 
 set -eu
@@ -49,8 +49,12 @@ if ! git diff --quiet "$OLD" "$NEW" -- docker-compose.yml; then
   $DC up -d nginx
 fi
 
+# Se valida en un contenedor desechable (sin puertos) para no tocar el que está
+# en vivo. Luego se reinicia: con un archivo montado suelto, "nginx -s reload"
+# puede seguir viendo la versión anterior tras un git pull.
 log "Revisando la configuración de nginx..."
-$DC exec -T nginx nginx -t
-$DC exec -T nginx nginx -s reload
+$DC run --rm --no-deps -T nginx nginx -t
+log "Reiniciando nginx..."
+$DC restart nginx
 
 log "Listo: https://teatrooculto.cl"

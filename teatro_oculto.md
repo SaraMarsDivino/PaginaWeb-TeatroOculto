@@ -62,7 +62,7 @@ cd ~/teatro_project && docker compose restart nginx
    ```powershell
    ssh teatro "sh ~/teatro_project/scripts/deploy.sh"
    ```
-   El script hace `git pull`, `npm ci` (solo si cambiaron dependencias), `npm run build`, `nginx -t` y recarga nginx.
+   El script hace `git pull`, `npm ci` (solo si cambiaron dependencias), `npm run build`, `nginx -t` y reinicia nginx.
    Se detiene si hay archivos editados a mano en el servidor: **no editar archivos en el Pi**, todo va por GitHub.
 
 - `nginx/teatro.conf` y `docker-compose.yml` del repo son la copia fiel de producción.
